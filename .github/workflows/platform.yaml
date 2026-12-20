@@ -119,8 +119,7 @@ jobs:
               cd build && \
               eval ../configure ${DISTCHECK_CONFIGURE_FLAGS} --cache-file ../config.cache && \
               cd .. && \
-              make -j`nproc` -C build all && \
-              make -j`nproc` -C build check \
+              make -j`nproc` -C build all && make -j`nproc` -C build check && echo 'XXX SUCCESS XXX' \
               ) 2>&1 | tee btlayer-${{ matrix.layer.nick }}.log \
             "
       - name: Publish build logs
